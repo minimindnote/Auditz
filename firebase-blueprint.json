@@ -1,0 +1,93 @@
+{
+  "entities": {
+    "Audit": {
+      "title": "Audit",
+      "description": "Factory quality audit submission record",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string" },
+        "section": { "type": "string" },
+        "floor": { "type": "string" },
+        "line": { "type": "string" },
+        "target": { "type": "number" },
+        "achieved": { "type": "number" },
+        "score": { "type": "number" },
+        "data": { "type": "object" },
+        "updatedAt": { "type": "string" }
+      }
+    },
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "User profile and access control record",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "auditor", "viewer"] },
+        "hasPresentationAccess": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "lastActive": { "type": "string" },
+        "authProvider": { "type": "string" },
+        "photoURL": { "type": "string" }
+      }
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "System or user notifications",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string" },
+        "text": { "type": "string" },
+        "senderId": { "type": "string" },
+        "createdAt": { "type": "string" }
+      }
+    },
+    "Folder": {
+      "title": "Folder",
+      "description": "Presentation or findings folder",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "createdAt": { "type": "string" }
+      }
+    },
+    "ActiveAudit": {
+      "title": "Active Audit Presence",
+      "description": "Real-time presence record of users currently auditing a section/line",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "section": { "type": "string" },
+        "floor": { "type": "string" },
+        "line": { "type": "string" },
+        "date": { "type": "string" },
+        "lastActive": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/audits/{auditId}": {
+      "schema": { "$ref": "#/entities/Audit" },
+      "description": "Collection of audit records"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Collection of user profiles"
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Collection of notifications"
+    },
+    "/folders/{folderId}": {
+      "schema": { "$ref": "#/entities/Folder" },
+      "description": "Collection of presentation folders"
+    },
+    "/active_audits/{presenceId}": {
+      "schema": { "$ref": "#/entities/ActiveAudit" },
+      "description": "Collection of active auditor presence records"
+    }
+  }
+}

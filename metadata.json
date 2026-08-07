@@ -1,0 +1,6 @@
+{
+  "name": "Todo List",
+  "description": "A clean and efficient todo list application to manage tasks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
